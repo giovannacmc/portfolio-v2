@@ -1,0 +1,29 @@
+.hero__title,
+.title,
+.project__title,
+.motto__line,
+.contact__title,
+.slide h3,
+.xrow__role,
+.medal__lvl,
+.about__lead,
+.loader__name,
+.nav__mark,
+.hero__role,
+.course h3,
+.medal__title,
+.term .tout strong,
+.gauge__val {
+  font-family: var(--display);
+}
+
+.hero__title,
+.title,
+.project__title,
+.slide h3,
+.xrow__role,
+.contact__title,
+.motto__line {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

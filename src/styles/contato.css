@@ -1,0 +1,185 @@
+.contact .chip-status {
+  background: var(--ok-soft);
+  color: var(--ink);
+}
+
+.contact {
+  padding-bottom: 0;
+}
+
+.contact__text {
+  color: var(--ink-2);
+  font-size: 18px;
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  padding: 40px 0 36px;
+  border-top: 1px solid var(--line);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  min-height: 82svh;
+}
+
+.contact__text .label {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact__text .label span:first-child {
+  color: var(--accent);
+}
+
+.contact__title {
+  font-size: clamp(56px, 7vw, 112px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  display: grid;
+}
+
+.contact__lead {
+  color: var(--ink-2);
+  font-size: 18px;
+  max-width: 52ch;
+}
+
+.mailbox {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+}
+
+.mailbox .stage__glow {
+  inset: 8% 6%;
+}
+
+.mail {
+  width: 100%;
+  max-width: 520px;
+  --r: 24px;
+  overflow: hidden;
+}
+
+.mail__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mail__title {
+  margin-inline: auto;
+  padding-right: 54px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.mail__field {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.mail__field > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail__body {
+  padding: 20px 22px 8px;
+  min-height: 120px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.mail__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 18px 18px;
+}
+
+.float-link {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  --r: 20px;
+  color: var(--accent);
+  animation: bob 6s ease-in-out infinite;
+}
+
+.float-link > .lg__tint {
+  background: var(--tint-chip);
+}
+
+.float-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fl-1 {
+  top: 4%;
+  left: 2%;
+}
+
+.fl-2 {
+  top: 18%;
+  right: 0;
+  animation-delay: -2s;
+}
+
+.fl-3 {
+  bottom: 6%;
+  left: 10%;
+  animation-delay: -4s;
+}
+
+@media (max-width: 960px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 40px;
+  }
+
+  .mailbox {
+    padding: 40px 8px;
+  }
+
+  .contact__title {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles li,
+  .float-link,
+  .status::after {
+    animation: none !important;
+  }
+}

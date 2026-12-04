@@ -1,27 +1,32 @@
-/* The colour field behind every liquid glass surface: a slow, wide, iridescent flow.
-   Exposes window.__gl = { setTheme } for app.js. */
-// @ts-nocheck
 import * as THREE from 'three';
 
-export function initScene() {
-
-const canvas = document.getElementById('gl');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile = matchMedia('(max-width: 760px)').matches;
-
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-} catch (e) {
-  document.documentElement.classList.add('no-gl');
-  return;
+declare global {
+  interface Window {
+    __gl: any;
+    ScrollTrigger: any;
+  }
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.25));
 
-const scene = new THREE.Scene();
-const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-
-const NOISE = /* glsl */ `
+export function initScene() {
+  const canvas = document.getElementById('gl') as HTMLCanvasElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  let renderer: any;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
+  } catch (e) {
+    document.documentElement.classList.add('no-gl');
+    return;
+  }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.25));
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const NOISE = `
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec4 permute(vec4 x){return mod289(((x*34.0)+10.0)*x);}
@@ -45,13 +50,17 @@ float snoise(vec3 v){
   vec4 m=max(0.5-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
   return 105.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
 }`;
-
-const u = { uTime: { value: 0 }, uDark: { value: 0 }, uAspect: { value: 1 }, uMouse: { value: new THREE.Vector2() } };
-const mat = new THREE.ShaderMaterial({
-  uniforms: u,
-  depthWrite: false,
-  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-  fragmentShader: /* glsl */ `
+  const u = {
+    uTime: { value: 0 },
+    uDark: { value: 0 },
+    uAspect: { value: 1 },
+    uMouse: { value: new THREE.Vector2() },
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: u,
+    depthWrite: false,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
     uniform float uTime; uniform float uDark; uniform float uAspect; uniform vec2 uMouse; varying vec2 vUv;
     ${NOISE}
     float fbm(vec3 p){ float a=0.55, s=0.0; for(int i=0;i<3;i++){ s+=a*snoise(p); p*=1.9; a*=0.45; } return s; }
@@ -83,29 +92,47 @@ const mat = new THREE.ShaderMaterial({
       col = mix(col, mix(lightBase, darkBase, uDark), (1.0-v)*0.5);
       gl_FragColor = vec4(col,1.0);
     }`,
-});
-scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
-
-function resize() { renderer.setSize(innerWidth, innerHeight, false); u.uAspect.value = innerWidth / innerHeight; }
-addEventListener('resize', resize); resize();
-
-const m = { x: 0, y: 0, tx: 0, ty: 0 };
-addEventListener('pointermove', (e) => { m.tx = (e.clientX / innerWidth) * 2 - 1; m.ty = -((e.clientY / innerHeight) * 2 - 1); }, { passive: true });
-
-const t0 = performance.now();
-let running = true;
-document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) loop(); });
-function loop() {
-  if (!running) return;
-  u.uTime.value = ((performance.now() - t0) / 1000) * (reduce ? 0.12 : 1);
-  m.x += (m.tx - m.x) * 0.04; m.y += (m.ty - m.y) * 0.04;
-  u.uMouse.value.set(m.x, m.y);
-  renderer.render(scene, camera);
-  requestAnimationFrame(loop);
-}
-window.__gl = { setTheme(dark) { u.uDark.value = dark ? 1 : 0; }, setScroll() {}, setContact() {} };
-window.__gl.setTheme(document.documentElement.dataset.theme === 'dark');
-loop();
-document.documentElement.classList.add('gl-ready');
-window.dispatchEvent(new Event('gl-ready'));
+  });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    u.uAspect.value = innerWidth / innerHeight;
+  }
+  addEventListener('resize', resize);
+  resize();
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener(
+    'pointermove',
+    (e) => {
+      m.tx = (e.clientX / innerWidth) * 2 - 1;
+      m.ty = -((e.clientY / innerHeight) * 2 - 1);
+    },
+    { passive: true },
+  );
+  const t0 = performance.now();
+  let running = true;
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) loop();
+  });
+  function loop() {
+    if (!running) return;
+    u.uTime.value = ((performance.now() - t0) / 1000) * (reduce ? 0.12 : 1);
+    m.x += (m.tx - m.x) * 0.04;
+    m.y += (m.ty - m.y) * 0.04;
+    u.uMouse.value.set(m.x, m.y);
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+  window.__gl = {
+    setTheme(dark: boolean) {
+      u.uDark.value = dark ? 1 : 0;
+    },
+    setScroll() {},
+    setContact() {},
+  };
+  window.__gl.setTheme(document.documentElement.dataset['theme'] === 'dark');
+  loop();
+  document.documentElement.classList.add('gl-ready');
+  window.dispatchEvent(new Event('gl-ready'));
 }

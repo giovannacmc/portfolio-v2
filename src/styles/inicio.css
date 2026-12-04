@@ -1,0 +1,399 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 120px 0 80px;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.hero__title {
+  display: grid;
+  font-size: clamp(52px, 6.6vw, 104px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.hero__line {
+  display: block;
+}
+
+.grad,
+.grad .wi {
+  background: linear-gradient(100deg, var(--accent) 0%, #ff9a7a 45%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad .wi {
+  padding-right: 0.04em;
+}
+
+.hero__role {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  max-width: 50ch;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.hero__scroll i {
+  width: 1px;
+  height: 34px;
+  position: relative;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.hero__scroll i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--accent);
+  animation: scrolldown 1.8s var(--ease) infinite;
+}
+
+@keyframes scrolldown {
+  to {
+    top: 110%;
+  }
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1 / 0.92;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+}
+
+.stage__glow {
+  position: absolute;
+  inset: 14% 10%;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.85;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 30% 35%, #ff7fab, transparent 58%),
+    radial-gradient(circle at 72% 60%, #7f9bff, transparent 58%),
+    radial-gradient(circle at 50% 95%, #ffc08e, transparent 60%);
+}
+
+html[data-theme='dark'] .stage__glow {
+  opacity: 0.55;
+}
+
+.ring {
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 10%;
+  height: 80%;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  z-index: 1;
+}
+
+.ring::after {
+  content: '';
+  position: absolute;
+  inset: 9% 7%;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+}
+
+.editor {
+  position: relative;
+  width: 76%;
+  z-index: 3;
+  --r: 24px;
+  padding: 0 0 6px;
+}
+
+.editor > .lg__tint {
+  background: var(--tint-panel);
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.editor__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font: 500 13px/1 var(--mono);
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.editor__tab img {
+  width: 15px;
+  height: 15px;
+}
+
+.editor__code {
+  margin: 0;
+  padding: 20px 22px 16px;
+  font: 400 clamp(13px, 1.12vw, 16px)/1.95 var(--mono);
+  color: var(--code-key);
+  counter-reset: ln;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.editor__code .ln {
+  display: block;
+  counter-increment: ln;
+}
+
+.editor__code .ln::before {
+  content: counter(ln);
+  display: inline-block;
+  width: 22px;
+  margin-right: 16px;
+  color: var(--code-o);
+  opacity: 0.7;
+  text-align: right;
+}
+
+.k {
+  color: var(--code-k);
+}
+
+.p {
+  color: var(--code-p);
+}
+
+.s {
+  color: var(--code-s);
+}
+
+.o {
+  color: var(--code-o);
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -3px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.editor__status {
+  display: flex;
+  gap: 18px;
+  padding: 10px 22px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.editor__status span:first-child {
+  margin-right: auto;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  display: grid;
+  place-items: center;
+  --r: 18px;
+  will-change: transform;
+}
+
+.orb > .lg__tint {
+  background: var(--tint-chip);
+}
+
+.orb img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  left: 0;
+  bottom: 8%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+  --r: 20px;
+}
+
+.badge > .lg__tint {
+  background: var(--tint-panel);
+}
+
+.badge__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.badge__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.badge strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.badge .muted {
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding: 112px 0 96px;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .stage {
+    margin: 0 auto;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .editor {
+    width: 86%;
+    --r: 18px;
+  }
+
+  .editor__bar {
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  .editor__code {
+    padding: 14px 12px 10px;
+    font-size: 11.5px;
+  }
+
+  .editor__code .ln::before {
+    width: 14px;
+    margin-right: 10px;
+  }
+
+  .editor__status {
+    display: none;
+  }
+
+  .orb {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    --r: 14px;
+  }
+
+  .orb img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .badge {
+    bottom: 2%;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .badge__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .badge strong {
+    font-size: 13px;
+  }
+
+  .badge .muted {
+    font-size: 12px;
+  }
+}

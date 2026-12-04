@@ -1,0 +1,105 @@
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.lg {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r, 999px);
+}
+
+.lg > .lg__fx,
+.lg > .lg__tint,
+.lg > .lg__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lg > .lg__fx {
+  z-index: -3;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(var(--blur, 6px)) saturate(var(--sat, 185%)) brightness(1.04);
+  backdrop-filter: blur(var(--blur, 6px)) saturate(var(--sat, 185%)) brightness(1.04);
+  filter: url(#liquid-soft);
+}
+
+.lg--panel > .lg__fx {
+  filter: url(#liquid);
+}
+
+.lg > .lg__tint {
+  z-index: -2;
+  background: var(--tint);
+}
+
+.lg > .lg__shine {
+  z-index: -1;
+  box-shadow:
+    inset 1.6px 1.6px 0.6px -0.6px var(--rim-1),
+    inset -1.2px -1.2px 0.6px -0.6px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 0.6px rgba(255, 255, 255, 0.2),
+    inset 0 0 26px rgba(255, 255, 255, 0.12),
+    0 8px 22px -12px var(--shadow),
+    0 34px 70px -44px var(--shadow);
+}
+
+.lg > .lg__shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 70% at 22% -10%, rgba(255, 255, 255, 0.38), transparent 55%),
+    radial-gradient(80% 60% at 92% 110%, rgba(255, 255, 255, 0.12), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+
+.lg > .lg__shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.3px;
+  background: conic-gradient(
+    from var(--a),
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 160, 200, 0.7),
+    rgba(255, 214, 170, 0.55),
+    rgba(150, 185, 255, 0.75),
+    rgba(200, 170, 255, 0.55),
+    rgba(255, 255, 255, 0.9)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0.6;
+  animation: rim 10s linear infinite;
+}
+
+@keyframes rim {
+  to {
+    --a: 360deg;
+  }
+}
+
+.lg--sm {
+  --blur: 10px;
+}
+
+.lg--panel {
+  --r: var(--r-panel);
+  --blur: 22px;
+  --sat: 160%;
+}
+
+.lg--panel > .lg__tint {
+  background: var(--tint-panel);
+}

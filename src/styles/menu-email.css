@@ -1,0 +1,107 @@
+.mailpop {
+  position: fixed;
+  z-index: 120;
+  width: 300px;
+  padding: 14px;
+  --r: 22px;
+  display: grid;
+  gap: 4px;
+}
+
+.mailpop[hidden] {
+  display: none;
+}
+
+.mailpop > .lg__tint {
+  background: var(--tint-panel);
+}
+
+.mailpop__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 0 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mailpop__x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mailpop__x svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mailpop__addr {
+  padding: 0 8px 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+
+.mailpop__opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+
+.mailpop__opt:hover,
+.mailpop__opt:focus-visible {
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+.mailpop__opt svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  flex: none;
+}
+
+.mailpop__copy.is-done,
+.mailpop__copy.is-done svg {
+  color: var(--ok);
+}
+
+html.cursor-on .mailpop__opt,
+html.cursor-on .mailpop__x {
+  cursor: none;
+}
+
+@media (max-width: 640px) {
+  .mailpop {
+    left: 12px !important;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    top: auto !important;
+    width: auto;
+  }
+}

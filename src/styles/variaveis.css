@@ -1,0 +1,55 @@
+:root {
+  --bg: #f6f3f6;
+  --ink: #121016;
+  --ink-2: #3e3946;
+  --muted: #5e5866;
+  --line: rgba(18, 16, 22, 0.1);
+  --accent: #d1336b;
+  --accent-2: #4f6dff;
+  --accent-soft: rgba(209, 51, 107, 0.1);
+  --ok: #1f9d63;
+  --ok-soft: rgba(31, 157, 99, 0.12);
+  --tint: rgba(255, 255, 255, 0.22);
+  --tint-panel: rgba(255, 255, 255, 0.4);
+  --tint-chip: rgba(255, 255, 255, 0.62);
+  --rim-1: rgba(255, 255, 255, 0.95);
+  --shadow: rgba(40, 14, 40, 0.22);
+  --code-key: #121016;
+  --code-k: #c42a62;
+  --code-p: #3c5bdb;
+  --code-s: #16865a;
+  --code-o: #8a8494;
+  --mono: 'Geist Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --wrap: min(100% - 48px, 1200px);
+  --r-panel: 32px;
+  --r-item: 20px;
+  --pad: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: light;
+  --sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', 'Figtree', sans-serif;
+}
+
+html[data-theme='dark'] {
+  --bg: #08070b;
+  --ink: #f4f1f7;
+  --ink-2: #d6d0dd;
+  --muted: #a59fae;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #ff6fa0;
+  --accent-2: #8aa2ff;
+  --accent-soft: rgba(255, 111, 160, 0.14);
+  --ok: #5fdc9c;
+  --ok-soft: rgba(95, 220, 156, 0.12);
+  --tint: rgba(255, 255, 255, 0.05);
+  --tint-panel: rgba(22, 19, 28, 0.5);
+  --tint-chip: rgba(255, 255, 255, 0.06);
+  --rim-1: rgba(255, 255, 255, 0.5);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --code-key: #f4f1f7;
+  --code-k: #ff7fab;
+  --code-p: #9db2ff;
+  --code-s: #7ee0ad;
+  --code-o: #8f889a;
+  color-scheme: dark;
+}

@@ -44,7 +44,7 @@ Portfólio que reúne minha formação, as tecnologias que uso, minha experiênc
 | Sobre mim | Trajetória, formação, idiomas e interesses fora do código |
 | Tecnologias | Front-End, bibliotecas, dados e IA, qualidade, ferramentas e o que estou estudando |
 | Experiência | Atendimento e suporte técnico, análise de fraudes e estágio em tecnologia |
-| Projetos | [AutoStore AI](https://github.com/giovannacmc/autostore-ai) e [Ateliê da Lina](https://github.com/giovannacmc/atelie-da-lina) |
+| Projetos | [AutoStore AI](https://github.com/giovannacmc/autostore-ai), [Sucaria Pitaya](https://github.com/giovannacmc/sucaria-pitaya) e [NEKOBUS](https://github.com/giovannacmc/NEKOBUS) |
 | Certificações | EF SET (inglês C2) e cursos em andamento |
 | Contato | E-mail, LinkedIn, GitHub e currículo |
 

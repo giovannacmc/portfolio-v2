@@ -1,0 +1,133 @@
+.about__text {
+  align-content: start;
+  display: grid;
+  gap: 20px;
+  color: var(--ink-2);
+  font-size: 18px;
+  max-width: 54ch;
+}
+
+.about__lead {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.18;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.term-wrap {
+  position: relative;
+}
+
+.term-glow {
+  position: absolute;
+  inset: -6% 0;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.8;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 25% 40%, #ff7fab, transparent 58%),
+    radial-gradient(circle at 80% 65%, #7f9bff, transparent 58%),
+    radial-gradient(circle at 50% 100%, #ffc08e, transparent 60%);
+}
+
+html[data-theme='dark'] .term-glow {
+  opacity: 0.5;
+}
+
+.term {
+  --r: 24px;
+  overflow: hidden;
+}
+
+.term__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 46px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.term__title {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-inline: auto;
+  padding-right: 54px;
+}
+
+.term__body {
+  padding: 22px 24px 26px;
+  font-size: clamp(12.5px, 1vw, 14.5px);
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.tline {
+  color: var(--ink);
+}
+
+.prompt {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.cmd {
+  color: var(--code-p);
+}
+
+.tout {
+  margin: 2px 0 14px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.tout strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tkey {
+  display: inline-block;
+  min-width: 92px;
+  color: var(--code-o);
+}
+
+.tdim {
+  color: var(--muted);
+}
+
+.tstr {
+  color: var(--code-s);
+}
+
+.tval {
+  color: var(--code-k);
+}
+
+.tout--ls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  color: var(--code-p);
+}
+
+.tout--ls span::after {
+  content: '/';
+  color: var(--code-o);
+}
+
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
