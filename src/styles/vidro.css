@@ -116,23 +116,3 @@
 .lite .lg:not(.is-vis) > .lg__shine::after {
   animation-play-state: paused;
 }
-
-.lite .editor,
-.lite .term {
-  --ink: #f4f1f7;
-  --ink-2: #d6d0dd;
-  --muted: #a59fae;
-  --line: rgba(255, 255, 255, 0.1);
-  --accent: #ff6fa0;
-  --code-key: #f4f1f7;
-  --code-k: #ff7fab;
-  --code-p: #9db2ff;
-  --code-s: #7ee0ad;
-  --code-o: #8f889a;
-  color: var(--ink-2);
-}
-
-.lite .editor > .lg__tint,
-.lite .term > .lg__tint {
-  background: rgba(16, 13, 21, 0.92);
-}
