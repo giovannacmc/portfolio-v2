@@ -65,17 +65,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lg > .lg__shine::after,
-  .dot,
-  .status__dot,
-  .fallback-bg i,
-  .hero__scroll i::after,
-  .caret {
-    animation: none;
-  }
-}
-
 .certs__grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;

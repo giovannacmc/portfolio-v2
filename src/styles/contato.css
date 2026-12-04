@@ -175,11 +175,3 @@
     display: block;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .bubbles li,
-  .float-link,
-  .status::after {
-    animation: none !important;
-  }
-}

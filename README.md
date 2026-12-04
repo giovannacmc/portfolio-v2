@@ -37,7 +37,7 @@ Portfólio que reúne minha formação, as tecnologias que uso, minha experiênc
 - **Animações de rolagem** com GSAP e ScrollTrigger: textos em cascata, palavras que se acendem, seção de tecnologias com rolagem horizontal e cargos que se pintam de rosa
 - **Rolagem suave** com Lenis, cursor personalizado e botões magnéticos
 - **Responsivo**, com menu próprio para celular
-- **Acessível:** navegação por teclado, textos alternativos e versão sem animações para quem ativa "reduzir movimento" no sistema
+- **Acessível:** navegação por teclado e textos alternativos
 
 <p align="center">
   <img src="docs/preview-escuro.jpg" alt="Página inicial no modo escuro" width="860">

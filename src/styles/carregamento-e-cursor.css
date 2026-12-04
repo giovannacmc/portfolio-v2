@@ -13,7 +13,7 @@
   color: var(--ink);
 }
 
-html.js:not(.reduced) .loader {
+html.js .loader {
   display: block;
 }
 
@@ -100,15 +100,9 @@ html.js:not(.reduced) .loader {
   }
 }
 
-html.js:not(.reduced) [data-reveal] {
+html.js [data-reveal] {
   opacity: 0;
   transform: translateY(36px);
-}
-
-html.reduced [data-reveal],
-html.reduced .wi {
-  opacity: 1 !important;
-  transform: none !important;
 }
 
 html.no-gl #gl {

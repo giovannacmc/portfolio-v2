@@ -11,8 +11,6 @@ declare global {
 
 export function initPortfolio() {
   const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) root.classList.add('reduced');
   const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const lite = touch || !('chrome' in window);
   if (lite) root.classList.add('lite');
@@ -266,7 +264,7 @@ export function initPortfolio() {
     menuLabel();
     if (!first) {
       store('portfolio-language', l);
-      if (window.ScrollTrigger && !reduced) ScrollTrigger.refresh();
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
   }
   function updateVeil() {
@@ -460,20 +458,6 @@ export function initPortfolio() {
   });
   addEventListener('resize', () => closePop(false));
   addEventListener('scroll', () => closePop(false), { passive: true });
-  if (reduced) {
-    veilBase = 0;
-    addEventListener(
-      'scroll',
-      () => {
-        const h = innerHeight;
-        const y = scrollY;
-        veilBase = Math.min(1, y / h);
-        updateVeil();
-      },
-      { passive: true },
-    );
-    return;
-  }
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.ticker.add((t, dt) => {

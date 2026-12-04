@@ -9,7 +9,6 @@ declare global {
 
 export function initScene() {
   const canvas = document.getElementById('gl') as HTMLCanvasElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = matchMedia('(max-width: 760px)').matches;
   let renderer: any;
   try {
@@ -117,7 +116,7 @@ float snoise(vec3 v){
   });
   function loop() {
     if (!running) return;
-    u.uTime.value = ((performance.now() - t0) / 1000) * (reduce ? 0.12 : 1);
+    u.uTime.value = (performance.now() - t0) / 1000;
     m.x += (m.tx - m.x) * 0.04;
     m.y += (m.ty - m.y) * 0.04;
     u.uMouse.value.set(m.x, m.y);
