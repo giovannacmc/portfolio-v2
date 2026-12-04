@@ -2,8 +2,9 @@
   position: fixed;
   z-index: 80;
   top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: min(100% - 24px, 1080px);
 }
 
@@ -185,9 +186,9 @@ html[data-theme='dark'] .theme .i-sun {
   .nav.is-open .nav__links {
     display: flex;
     position: fixed;
-    top: 92px;
-    left: 12px;
-    right: 12px;
+    top: 108px;
+    left: 24px;
+    right: 24px;
     flex-direction: column;
     gap: 0;
     padding: 16px;
@@ -216,7 +217,11 @@ html[data-theme='dark'] .theme .i-sun {
 @media (max-width: 480px) {
   .nav__pill {
     gap: 4px;
-    padding: 0 6px;
+    padding: 0 10px 0 8px;
+  }
+
+  .nav__tools {
+    gap: 6px;
   }
 
   .lang button {

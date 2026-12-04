@@ -317,16 +317,32 @@ export function initPortfolio() {
     const w = stage.clientWidth,
       h = stage.clientHeight;
     const small = w < 560;
-    const cx = w / 2,
-      cy = h * 0.5,
+    const ed = $('.editor', stage);
+    const ring = $('.ring', stage);
+    const cx = w / 2;
+    let cy = h * 0.5,
       rx = w * 0.49,
-      ry = h * (small ? 0.44 : 0.4);
+      ry = h * 0.4;
+    if (small) {
+      cy = ed.offsetTop + ed.offsetHeight / 2;
+      rx = w * 0.47;
+      ry = ed.offsetHeight / 2 + 32;
+      ring.style.cssText = `left:${cx - rx}px;right:${cx - rx}px;top:${cy - ry}px;height:${ry * 2}px`;
+    } else ring.style.cssText = '';
     orbs.forEach((o, i) => {
       const a = orbitAngle + (i / orbs.length) * Math.PI * 2;
       const depth = Math.sin(a);
       const s = 0.72 + (depth + 1) * 0.18;
       o.style.transform = `translate3d(${cx + Math.cos(a) * rx}px, ${cy + depth * ry}px, 0) scale(${s})`;
-      o.style.zIndex = depth > (small ? 0.35 : 0) ? 6 : 2;
+      let front = depth > 0;
+      if (small) {
+        const r = 22 * s;
+        const clear =
+          Math.abs(Math.cos(a) * rx) - r > ed.offsetWidth / 2 ||
+          depth * ry - r > ed.offsetHeight / 2;
+        front = front && clear;
+      }
+      o.style.zIndex = front ? 6 : 2;
       o.style.opacity = String(0.55 + (depth + 1) * 0.225);
       o.style.filter = !lite && depth < -0.2 ? `blur(${(-depth - 0.2) * 1.6}px)` : 'none';
     });
@@ -604,11 +620,13 @@ export function initPortfolio() {
       updateVeil();
     },
   });
-  gsap.to('.hero__grid', {
-    yPercent: -10,
-    opacity: 0.2,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+  gsap.matchMedia().add('(min-width: 961px)', () => {
+    gsap.to('.hero__grid', {
+      yPercent: -10,
+      opacity: 0.2,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+    });
   });
   const hs = $('.hs'),
     hsTrack = $('.hs__track');

@@ -76,3 +76,9 @@
     padding: 96px 0 40px;
   }
 }
+
+@media (max-width: 520px) {
+  .sec {
+    padding-top: 80px;
+  }
+}

@@ -61,3 +61,11 @@ html.lite {
 html.lite[data-theme='dark'] {
   --tint-panel: rgba(22, 19, 28, 0.72);
 }
+
+html.lite {
+  --tint: rgba(255, 255, 255, 0.42);
+}
+
+html.lite[data-theme='dark'] {
+  --tint: rgba(255, 255, 255, 0.08);
+}

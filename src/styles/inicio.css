@@ -400,15 +400,26 @@ html[data-theme='dark'] .stage__glow {
 
 @media (max-width: 520px) {
   .hero {
-    padding: 104px 0 56px;
+    padding: 104px 0 128px;
   }
 
   .stage {
-    aspect-ratio: 1 / 1.12;
+    aspect-ratio: auto;
+    padding-top: 64px;
+  }
+
+  .orbit {
+    z-index: auto;
+  }
+
+  .editor {
+    width: 82%;
   }
 
   .badge {
-    top: 0;
+    position: relative;
+    left: auto;
     bottom: auto;
+    margin-top: 76px;
   }
 }
