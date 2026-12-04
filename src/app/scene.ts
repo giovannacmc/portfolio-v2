@@ -93,7 +93,12 @@ float snoise(vec3 v){
     }`,
   });
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  let lastW = 0,
+    lastH = 0;
   function resize() {
+    if (mobile && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth;
+    lastH = innerHeight;
     renderer.setSize(innerWidth, innerHeight, false);
     u.uAspect.value = innerWidth / innerHeight;
   }
@@ -110,12 +115,17 @@ float snoise(vec3 v){
   );
   const t0 = performance.now();
   let running = true;
+  let frame = 0;
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
     if (running) loop();
   });
   function loop() {
     if (!running) return;
+    if (mobile && frame++ % 2) {
+      requestAnimationFrame(loop);
+      return;
+    }
     u.uTime.value = (performance.now() - t0) / 1000;
     m.x += (m.tx - m.x) * 0.04;
     m.y += (m.ty - m.y) * 0.04;

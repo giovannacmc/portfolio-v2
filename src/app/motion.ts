@@ -29,6 +29,7 @@ export function initPortfolio() {
   const $ = (s: string, el: any = document): any => el.querySelector(s);
   const $$ = (s: string, el: any = document): any[] => [...el.querySelectorAll(s)];
   let veilBase = 0;
+  const veilEl = $('.veil');
   $$('.lg').forEach((el) =>
     el.insertAdjacentHTML(
       'afterbegin',
@@ -268,7 +269,7 @@ export function initPortfolio() {
     }
   }
   function updateVeil() {
-    root.style.setProperty(
+    veilEl.style.setProperty(
       '--veil',
       String(veilBase * (root.dataset['theme'] === 'dark' ? 0.72 : 0.64)),
     );
@@ -474,7 +475,7 @@ export function initPortfolio() {
   if (lenis) {
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+    if (!touch) gsap.ticker.lagSmoothing(0);
     lenis.stop();
   }
   $$('a[href^="#"]').forEach((a) =>
@@ -502,8 +503,8 @@ export function initPortfolio() {
   gsap.set(orbs, { autoAlpha: 0 });
   gsap.set('.badge', { opacity: 0, y: 20 });
   const progress = { v: 0 };
-  gsap
-    .timeline()
+  const intro = gsap
+    .timeline({ paused: true })
     .to(progress, {
       v: 100,
       duration: 1.4,
@@ -528,6 +529,9 @@ export function initPortfolio() {
     .to(codeLines, { opacity: 1, x: 0, duration: 0.45, stagger: 0.16, ease: 'power2.out' }, '-=.7')
     .to(orbs, { autoAlpha: 1, duration: 0.8, stagger: 0.06 }, '-=1')
     .to('.badge', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=.6');
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() =>
+    intro.play(),
+  );
   const editor = $('.editor');
   if (stage) {
     stage.addEventListener('pointermove', (e: any) => {
