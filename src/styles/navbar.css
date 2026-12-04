@@ -113,6 +113,9 @@
 .nav__icon {
   display: grid;
   place-items: center;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
   width: 44px;
   height: 44px;
   border: 0;
@@ -129,6 +132,7 @@
 }
 
 .nav__icon svg {
+  display: block;
   width: 20px;
   height: 20px;
 }
@@ -217,7 +221,7 @@ html[data-theme='dark'] .theme .i-sun {
 @media (max-width: 480px) {
   .nav__pill {
     gap: 4px;
-    padding: 0 10px 0 8px;
+    padding: 0 10px 0 14px;
   }
 
   .nav__tools {

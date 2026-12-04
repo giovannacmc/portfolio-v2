@@ -37,6 +37,12 @@ export function initPortfolio() {
       '<span class="lg__fx" aria-hidden="true"></span><span class="lg__tint" aria-hidden="true"></span><span class="lg__shine" aria-hidden="true"></span>',
     ),
   );
+  if (lite && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) =>
+      es.forEach((e) => e.target.classList.toggle('is-vis', e.isIntersecting)),
+    );
+    $$('.lg').forEach((el) => io.observe(el));
+  }
   function split(el: any) {
     const walk = (node: any) => {
       [...node.childNodes].forEach((n) => {
@@ -539,7 +545,7 @@ export function initPortfolio() {
     .to(orbs, { autoAlpha: 1, duration: 0.8, stagger: 0.06 }, '-=1')
     .to('.badge', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=.6');
   const editor = $('.editor');
-  if (stage && !touch) {
+  if (stage) {
     stage.addEventListener('pointermove', (e: any) => {
       const r = stage.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5,
@@ -620,14 +626,16 @@ export function initPortfolio() {
       updateVeil();
     },
   });
-  gsap.matchMedia().add('(min-width: 961px)', () => {
-    gsap.to('.hero__grid', {
-      yPercent: -10,
-      opacity: 0.2,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+  gsap
+    .matchMedia()
+    .add({ desktop: '(min-width: 961px)', mobile: '(max-width: 960px)' }, (ctx: any) => {
+      gsap.to(ctx.conditions.desktop ? '.hero__grid' : '.hero__text', {
+        yPercent: -10,
+        opacity: 0.2,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
     });
-  });
   const hs = $('.hs'),
     hsTrack = $('.hs__track');
   gsap.matchMedia().add('(min-width: 901px)', () => {
@@ -754,7 +762,6 @@ export function initPortfolio() {
         scrollTrigger: { trigger: p, start: 'top 95%', end: 'center 60%', scrub: 0.8 },
       },
     );
-    if (touch) return;
     dev.parentElement.addEventListener('pointermove', (e: any) => {
       const r = dev.getBoundingClientRect();
       gsap.to(dev, {
