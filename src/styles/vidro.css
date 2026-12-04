@@ -103,3 +103,20 @@
 .lg--panel > .lg__tint {
   background: var(--tint-panel);
 }
+
+.lite .lg > .lg__fx {
+  filter: none;
+}
+
+.lite .lg > .lg__shine::after {
+  animation: none;
+}
+
+.lite .orb > .lg__fx {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lite .orb > .lg__tint {
+  background: var(--tint-panel);
+}

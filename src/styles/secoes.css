@@ -70,3 +70,9 @@
 .title .hl .wi {
   color: var(--accent);
 }
+
+@media (max-width: 900px) {
+  .sec {
+    padding: 96px 0 40px;
+  }
+}

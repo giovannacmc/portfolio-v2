@@ -53,3 +53,11 @@ html[data-theme='dark'] {
   --code-o: #8f889a;
   color-scheme: dark;
 }
+
+html.lite {
+  --tint-panel: rgba(255, 255, 255, 0.58);
+}
+
+html.lite[data-theme='dark'] {
+  --tint-panel: rgba(22, 19, 28, 0.72);
+}

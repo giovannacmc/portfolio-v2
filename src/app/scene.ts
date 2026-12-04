@@ -23,7 +23,7 @@ export function initScene() {
     document.documentElement.classList.add('no-gl');
     return;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.25));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 0.75 : 1.25));
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const NOISE = `

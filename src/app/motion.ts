@@ -13,6 +13,9 @@ export function initPortfolio() {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) root.classList.add('reduced');
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const lite = touch || !('chrome' in window);
+  if (lite) root.classList.add('lite');
   const store = (k: string, v: string) => {
     try {
       localStorage.setItem(k, v);
@@ -313,18 +316,19 @@ export function initPortfolio() {
     if (!stage) return;
     const w = stage.clientWidth,
       h = stage.clientHeight;
+    const small = w < 560;
     const cx = w / 2,
       cy = h * 0.5,
       rx = w * 0.49,
-      ry = h * 0.4;
+      ry = h * (small ? 0.44 : 0.4);
     orbs.forEach((o, i) => {
       const a = orbitAngle + (i / orbs.length) * Math.PI * 2;
       const depth = Math.sin(a);
       const s = 0.72 + (depth + 1) * 0.18;
       o.style.transform = `translate3d(${cx + Math.cos(a) * rx}px, ${cy + depth * ry}px, 0) scale(${s})`;
-      o.style.zIndex = depth > 0 ? 6 : 2;
+      o.style.zIndex = depth > (small ? 0.35 : 0) ? 6 : 2;
       o.style.opacity = String(0.55 + (depth + 1) * 0.225);
-      o.style.filter = depth < -0.2 ? `blur(${(-depth - 0.2) * 1.6}px)` : 'none';
+      o.style.filter = !lite && depth < -0.2 ? `blur(${(-depth - 0.2) * 1.6}px)` : 'none';
     });
   }
   placeOrbs();
@@ -449,6 +453,7 @@ export function initPortfolio() {
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.ticker.add((t, dt) => {
     orbitAngle += dt * 0.00028;
     placeOrbs();
@@ -518,7 +523,7 @@ export function initPortfolio() {
     .to(orbs, { autoAlpha: 1, duration: 0.8, stagger: 0.06 }, '-=1')
     .to('.badge', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=.6');
   const editor = $('.editor');
-  if (stage) {
+  if (stage && !touch) {
     stage.addEventListener('pointermove', (e: any) => {
       const r = stage.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5,
@@ -731,6 +736,7 @@ export function initPortfolio() {
         scrollTrigger: { trigger: p, start: 'top 95%', end: 'center 60%', scrub: 0.8 },
       },
     );
+    if (touch) return;
     dev.parentElement.addEventListener('pointermove', (e: any) => {
       const r = dev.getBoundingClientRect();
       gsap.to(dev, {

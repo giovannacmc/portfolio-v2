@@ -131,3 +131,24 @@ html[data-theme='dark'] .term-glow {
     gap: 48px;
   }
 }
+
+@media (max-width: 520px) {
+  .term__body {
+    padding: 18px 16px 20px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .tout {
+    padding-left: 12px;
+  }
+
+  .tkey {
+    display: block;
+    min-width: 0;
+  }
+
+  .tpad {
+    display: none;
+  }
+}
